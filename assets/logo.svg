@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#E50914;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B20710;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Play button symbol -->
+  <circle cx="25" cy="30" r="22" fill="url(#logoGradient)"/>
+  <path d="M 20 18 L 20 42 L 36 30 Z" fill="#FFFFFF"/>
+
+  <!-- FlixVerse text -->
+  <text x="55" y="38" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF">
+    FlixVerse
+  </text>
+</svg>

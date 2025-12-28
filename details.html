@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View details on FlixVerse">
+    <title>Details - FlixVerse</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <a href="index.html" class="logo" aria-label="FlixVerse Home">
+                    <img src="assets/logo.svg" alt="FlixVerse" width="120" height="40">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="movies.html" class="nav-link">Movies</a></li>
+                    <li><a href="series.html" class="nav-link">Series</a></li>
+                    <li><a href="my-list.html" class="nav-link">My List</a></li>
+                    <li><a href="live.html" class="nav-link">Live</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <button class="icon-btn search-btn" aria-label="Search" id="search-btn">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <div class="language-selector">
+                    <select id="language-select" aria-label="Select language">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="ja">日本語</option>
+                        <option value="ko">한국어</option>
+                        <option value="pt">Português</option>
+                    </select>
+                </div>
+                <a href="downloads.html" class="icon-btn" aria-label="Downloads">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </a>
+                <div class="profile-menu">
+                    <button class="profile-btn" aria-label="Profile menu" id="profile-btn">
+                        <img src="assets/avatars/avatar1.svg" alt="Profile" class="profile-avatar">
+                        <svg width="12" height="12" fill="currentColor" class="dropdown-icon">
+                            <path d="M6 9L0 3h12z"></path>
+                        </svg>
+                    </button>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <div class="profile-list" id="profile-list"></div>
+                        <div class="dropdown-divider"></div>
+                        <a href="profiles.html" class="dropdown-item">Manage Profiles</a>
+                        <a href="#" class="dropdown-item" id="high-contrast-toggle">High Contrast: Off</a>
+                        <a href="login.html" class="dropdown-item" id="signout-btn">Sign Out</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu" id="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="search-bar" id="search-bar">
+            <input type="search" placeholder="Search movies, series..." class="search-input" id="search-input" aria-label="Search content">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <section class="details-hero" id="details-hero">
+            <div class="details-content">
+                <h1 class="details-title" id="details-title"></h1>
+                <div class="details-meta" id="details-meta"></div>
+                <p class="details-overview" id="details-overview"></p>
+                <div class="details-buttons">
+                    <button class="btn btn-primary" id="play-btn">
+                        <svg width="24" height="24" fill="currentColor" style="margin-right: 8px;">
+                            <path d="M8 5v14l11-7z"></path>
+                        </svg>
+                        <span data-i18n="play">Play</span>
+                    </button>
+                    <button class="btn btn-secondary" id="watchlist-btn">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+                            <path d="M12 5v14M5 12h14"></path>
+                        </svg>
+                        <span data-i18n="add_to_list">Add to My List</span>
+                    </button>
+                    <button class="btn btn-secondary" id="download-btn">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span data-i18n="download">Download</span>
+                    </button>
+                </div>
+                <div class="details-info" id="details-info"></div>
+            </div>
+            <div class="details-fade"></div>
+        </section>
+
+        <section class="content-section" id="trailer-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title" data-i18n="trailer">Trailer</h2>
+                <div class="video-container" id="trailer-container"></div>
+            </div>
+        </section>
+
+        <section class="content-section" id="episodes-section" style="display: none;">
+            <div class="container">
+                <div class="episodes-header">
+                    <h2 class="section-title" data-i18n="episodes">Episodes</h2>
+                    <select id="season-select" class="filter-select" aria-label="Select season"></select>
+                </div>
+                <div class="episodes-grid" id="episodes-grid"></div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="cast">Cast</h2>
+                <div class="cast-row" id="cast-row"></div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="more_like_this">More Like This</h2>
+                <div class="content-row" id="similar-row"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+                <p class="footer-text">&copy; 2025 FlixVerse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module">
+        import { initDetailsPage } from './js/content.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initDetailsPage();
+        });
+    </script>
+</body>
+</html>

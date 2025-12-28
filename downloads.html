@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Downloads on FlixVerse">
+    <title>Downloads - FlixVerse</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <a href="index.html" class="logo" aria-label="FlixVerse Home">
+                    <img src="assets/logo.svg" alt="FlixVerse" width="120" height="40">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="movies.html" class="nav-link">Movies</a></li>
+                    <li><a href="series.html" class="nav-link">Series</a></li>
+                    <li><a href="my-list.html" class="nav-link">My List</a></li>
+                    <li><a href="live.html" class="nav-link">Live</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <button class="icon-btn search-btn" aria-label="Search" id="search-btn">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <div class="language-selector">
+                    <select id="language-select" aria-label="Select language">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="ja">日本語</option>
+                        <option value="ko">한국어</option>
+                        <option value="pt">Português</option>
+                    </select>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" aria-label="Profile menu" id="profile-btn">
+                        <img src="assets/avatars/avatar1.svg" alt="Profile" class="profile-avatar">
+                        <svg width="12" height="12" fill="currentColor" class="dropdown-icon">
+                            <path d="M6 9L0 3h12z"></path>
+                        </svg>
+                    </button>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <div class="profile-list" id="profile-list"></div>
+                        <div class="dropdown-divider"></div>
+                        <a href="profiles.html" class="dropdown-item">Manage Profiles</a>
+                        <a href="#" class="dropdown-item" id="high-contrast-toggle">High Contrast: Off</a>
+                        <a href="login.html" class="dropdown-item" id="signout-btn">Sign Out</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu" id="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="search-bar" id="search-bar">
+            <input type="search" placeholder="Search movies, series..." class="search-input" id="search-input" aria-label="Search content">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div class="page-header">
+            <div class="container">
+                <h1 data-i18n="downloads">Downloads</h1>
+                <p class="page-subtitle" data-i18n="offline_viewing">Watch offline anytime</p>
+            </div>
+        </div>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="downloads-list" id="downloads-list"></div>
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <svg width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M60 30v50M35 55l25 25 25-25"></path>
+                        <circle cx="60" cy="60" r="50"></circle>
+                    </svg>
+                    <h3 data-i18n="no_downloads">No downloads yet</h3>
+                    <p data-i18n="download_message">Download content to watch offline</p>
+                    <a href="movies.html" class="btn btn-primary" style="margin-top: 20px;">
+                        <span data-i18n="browse_content">Browse Content</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+                <p class="footer-text">&copy; 2025 FlixVerse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module">
+        import { initDownloadsPage } from './js/content.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initDownloadsPage();
+        });
+    </script>
+</body>
+</html>

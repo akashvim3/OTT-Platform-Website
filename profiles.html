@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage profiles on FlixVerse">
+    <title>Profiles - FlixVerse</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="profiles-body">
+    <div class="profiles-container">
+        <div class="profiles-header">
+            <h1 data-i18n="who_is_watching">Who's watching?</h1>
+        </div>
+
+        <div class="profiles-grid" id="profiles-grid"></div>
+
+        <button class="btn btn-secondary" id="manage-profiles-btn" style="margin-top: 40px;">
+            <span data-i18n="manage_profiles">Manage Profiles</span>
+        </button>
+    </div>
+
+    <div class="modal" id="profile-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" data-i18n="edit_profile">Edit Profile</h2>
+                <button class="modal-close" id="modal-close" aria-label="Close">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="profile-form">
+                    <div class="avatar-selector">
+                        <label data-i18n="choose_avatar">Choose Avatar</label>
+                        <div class="avatar-grid" id="avatar-grid"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-name" data-i18n="name">Name</label>
+                        <input type="text" id="profile-name" class="form-input" required maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="kids-mode">
+                            <span data-i18n="kids_mode">Kids Mode</span>
+                        </label>
+                        <p class="form-help" data-i18n="kids_mode_help">Only show content suitable for children</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="age-limit" data-i18n="age_limit">Age Limit</label>
+                        <select id="age-limit" class="form-select">
+                            <option value="G">G - General Audiences</option>
+                            <option value="PG">PG - Parental Guidance</option>
+                            <option value="PG-13">PG-13 - Parents Strongly Cautioned</option>
+                            <option value="R">R - Restricted</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary" data-i18n="save">Save</button>
+                        <button type="button" class="btn btn-secondary" id="delete-profile-btn" data-i18n="delete_profile" style="display: none;">Delete Profile</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn" data-i18n="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module">
+        import { initProfilesPage } from './js/auth.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initProfilesPage();
+        });
+    </script>
+</body>
+</html>

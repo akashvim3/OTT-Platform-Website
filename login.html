@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to FlixVerse">
+    <title>Sign In - FlixVerse</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-header">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.svg" alt="FlixVerse" width="150" height="50">
+            </a>
+        </div>
+
+        <div class="login-box">
+            <h1 data-i18n="sign_in">Sign In</h1>
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="email" id="email" class="form-input" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" class="form-input" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="sign_in">Sign In</button>
+                <div class="form-help">
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span data-i18n="remember_me">Remember me</span>
+                    </label>
+                    <a href="#" data-i18n="need_help">Need help?</a>
+                </div>
+            </form>
+            <div class="login-footer">
+                <p data-i18n="demo_note">Demo Mode: Enter any email/password to continue</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script type="module">
+        import { login } from './js/auth.js';
+        import { showToast } from './js/utils.js';
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (email && password) {
+                login(email);
+                showToast('Login successful!');
+                setTimeout(() => {
+                    window.location.href = 'profiles.html';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
